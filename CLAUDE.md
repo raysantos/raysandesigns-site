@@ -48,6 +48,12 @@ This file is the single source of truth for the site. Keep **Current state** and
 - **Shuffle on every load (live 2026-11-06, Ray's ask: "Shuffle my projects on load, even the main one"; replaces the 2026-10-21 daily shuffle):** `site.js` shuffles all image case study cards with `Math.random` on each page load, the flagship included. The first card takes the lead slot (`.flagship` moves to it, it moves above `#work-grid`, and its kicker's "CASE STUDY" becomes "FEATURED"; the old lead goes back to "CASE STUDY"). The lead media sits in a 16:10 cover-cropped frame so any card fits there. Text-only older work stays last in written order. The order in `index.html` (Iconic on top) is only the no-JS fallback. Current versions: `site.css` / `site.js` `?v=20261106a`.
 
 **On dev only, waiting for Ray's approval.**
+- **Creative Technologist update (2026-12-22, for `dev`, not live).** Ray is focusing his job search on Creative Technologist roles; the to-dos come from a draft brief he hasn't signed off on.
+  - Hero: "Creative / Design / Brand" rotates above "Technologist" (still glitches into "Reliable Human" after 10 seconds); the note opens with "A designer who builds." About lede, first paragraph and the meta descriptions match.
+  - "Built by me" (`.app-grid.built-grid`, inside `#work`, above Selected Work) holds three looping demos in fixed order: Iconic (`iconic-badges.mp4`), Job Tracker, AppFill. They are no longer in the Selected Work grid.
+  - Job Tracker has no page or link because the app is private. `job-tracker-card.mp4` is the real page with made-up companies and data, recorded with every network call faked. Never show Ray's real applications.
+  - Selected Work still shuffles on every load, but inside tiers set by `data-tier` on each card: 1 build, 2 product, 3 brand. The lead slot always goes to a tier 1 card. New image cards need a `data-tier`.
+  - Case study meta now names the tools everywhere: "Built with" for things Ray built, "Designed in" for client design work. Versions: `site.css` / `site.js` `?v=20261222a`.
 - Sidebar case study layout is live (see Case studies); dev carries the same CSS, JS and page conversions, plus `cheqrboard.html` and `asthma-assistant.html` converted the same way.
 - Work section news-style layout is live (see Current state in `main`'s CLAUDE.md); dev carries the same CSS and the Show more work change, `?v=20261012g`.
 - `cheqrboard.html` (**live on `main` since 2026-10-21**, home card there sits after Error-Proof Revisions; keep both branches in sync), rebuilt short: client work (Zero Copy Labs, 2024–2025), 8 story sections plus Things to improve, no Revisions section (client work, like `industrial-iot.html`). **CheQRboard was first called TRAKID** (Ray, 2026-10-20); the lede and problem section say so. Source of truth is the Trakid Figma file (`figma.com/design/dvkeDHFYYEUelhlfSKWEzU/Trakid`, pages CMS, Content Types, Survey, Stripe, UI Kit). On 2026-10-20 every still and clip was re-exported from that file at full resolution, and a Surveys & payments section (survey field picker, results, Stripe payment link editor) plus a Link Tree visitor mockup, template picker and color ramps were added; Pixelay design QA moved into the design system section. Eight looping clips (`cheq-build`, `cheq-poll`, `cheq-mc`, `cheq-warning`, `cheq-schedule`, `cheq-presets`, `cheq-sidebar`, `cheq-card`), each with a `-poster.webp`; the poll and multiple choice clips are phone-preview crops in `.media.phone`.
@@ -76,6 +82,7 @@ This file is the single source of truth for the site. Keep **Current state** and
 
 ## Open items
 
+- Ray to review the Creative Technologist update, confirm "15+ years", and confirm who built CheQRboard and ProAxion so those pages can say what he designed versus what developers built.
 - Ray to review Industrial IoT on dev, then merge it to `main`.
 - Trim `document-system.html` to the case study length rules below.
 - Fill in the "To do" sections of `asthma-assistant.html`: instructions v1→v3, eval results, control screens, live playground.
