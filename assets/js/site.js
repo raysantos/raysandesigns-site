@@ -91,7 +91,7 @@
   }
 
   // Work section: every image case study, the lead story included, shuffles on each page load.
-  // The first card after the shuffle takes the lead slot; the text-only older work stays last in its written order.
+  // Order by tier is kept, so the lead slot always goes to a build project; the text-only older work stays last in its written order.
   const grid = document.getElementById('work-grid');
   const lead = document.querySelector('#work .feature.flagship');
   if (grid && lead) {
@@ -100,6 +100,8 @@
       const j = Math.floor(Math.random() * (i + 1));
       [cards[i], cards[j]] = [cards[j], cards[i]];
     }
+    // Shuffled within each tier (data-tier): build work first, then product, then brand
+    cards.sort((a, b) => a.dataset.tier - b.dataset.tier);
     const [first, ...rest] = cards;
     lead.classList.remove('flagship');
     first.classList.add('flagship');

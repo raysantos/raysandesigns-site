@@ -47,6 +47,14 @@ This file is the single source of truth for the site. Keep **Current state** and
 - **Show more work:** only the first row of `#work-grid` shows (3 on desktop, 2 under 1100px, including tablets and phones); a pill button under the grid opens the rest and turns into "Show less". `site.js` adds `.collapsed`, so without JS everything shows.
 - **Shuffle on every load (live 2026-11-06, Ray's ask: "Shuffle my projects on load, even the main one"; replaces the 2026-10-21 daily shuffle):** `site.js` shuffles all image case study cards with `Math.random` on each page load, the flagship included. The first card takes the lead slot (`.flagship` moves to it, it moves above `#work-grid`, and its kicker's "CASE STUDY" becomes "FEATURED"; the old lead goes back to "CASE STUDY"). The lead media sits in a 16:10 cover-cropped frame so any card fits there. Text-only older work stays last in written order. The order in `index.html` (Iconic on top) is only the no-JS fallback. Current versions: `site.css` / `site.js` `?v=20261106a`.
 
+- **Creative Technologist update (live 2026-12-23).** Ray is focusing his job search on Creative Technologist roles; the to-dos come from a draft brief he hasn't signed off on.
+  - Hero: "Creative / Design / Brand" rotates above "Technologist" (still glitches into "Reliable Human" after 10 seconds); the note opens with "A designer who builds." About lede, first paragraph and the meta descriptions match.
+  - "Built by me" (`.app-grid.built-grid`, inside `#work`, above Selected Work) holds three looping demos in fixed order: Iconic (`iconic-badges.mp4`), Art Studio, AppFill. They are not in the Selected Work grid.
+  - Art Studio links to the public app (`raysantos.github.io/copic-inventory/`, repo `raysantos/copic-inventory`) in a new tab; no case study page yet. `art-studio-card.mp4` is the real app recorded with headless Chromium. **Don't show the job tracker on the site** (Ray, 2026-12-23).
+  - Selected Work still shuffles on every load, but inside tiers set by `data-tier` on each card: 1 build, 2 product, 3 brand. The lead slot always goes to a tier 1 card. New image cards need a `data-tier`.
+  - Case study meta now names the tools everywhere: "Built with" for things Ray built, "Designed in" for client design work. Versions: `site.css` / `site.js` `?v=20261222a`.
+  - Where the older notes above say Product / Visual / Icon Designer, the old About lede, or Iconic as the flagship, this entry wins.
+
 **On dev only, waiting for Ray's approval.**
 - Sidebar case study layout is live (see Case studies); dev carries the same CSS, JS and page conversions, plus `cheqrboard.html` and `asthma-assistant.html` converted the same way.
 - Work section news-style layout is live (see Current state in `main`'s CLAUDE.md); dev carries the same CSS and the Show more work change, `?v=20261012g`.
@@ -76,6 +84,7 @@ This file is the single source of truth for the site. Keep **Current state** and
 
 ## Open items
 
+- Ray to confirm "15+ years", and confirm who built CheQRboard and ProAxion so those pages can say what he designed versus what developers built.
 - Ray to review Industrial IoT on dev, then merge it to `main`.
 - Trim `document-system.html` to the case study length rules below.
 - Fill in the "To do" sections of `asthma-assistant.html`: instructions v1→v3, eval results, control screens, live playground.
