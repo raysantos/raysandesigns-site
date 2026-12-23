@@ -522,6 +522,15 @@ a.feature:hover .media img, a.feature:hover .media video { transform: scale(1.02
   #work .app-grid .feature.text-only .feature-text { padding-bottom: 16px; border-bottom: 1px solid var(--md-outline-variant); }
   #work .app-grid .feature.text-only .supporting, #work .app-grid .feature.text-only p:not(.supporting) { display: block; }
 }
+/* Built by me: three demos above Selected Work; on phones they stack and keep their descriptions */
+#work .built-grid { margin-top: 0; padding-top: 0; border-top: 0; }
+#work .more-head { margin-top: 88px; }
+@media (max-width: 1099px) and (min-width: 840px) { #work .built-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; } }
+@media (max-width: 839px) {
+  #work .built-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  #work .built-grid .feature .supporting, #work .built-grid .feature p:not(.supporting) { display: block; }
+  #work .more-head { margin-top: 56px; }
+}
 /* Show more: only the first row shows until the button opens the rest (JS adds .collapsed) */
 #work .app-grid.collapsed > :nth-child(n+4) { display: none; }
 @media (max-width: 1099px) { #work .app-grid.collapsed > :nth-child(n+3) { display: none; } }

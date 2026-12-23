@@ -51,6 +51,14 @@ This file is the single source of truth for the site. Keep **Current state** and
 
 **Work section layout (live since 2026-10-12, Ray's BBC news reference).** No card fills. Iconic is the lead story: text left, big media right (stacked, media first, under 840px). The rest sit three across (two under 1100px; exactly four items go four across), each with a small-radius image, green kicker, title, description and a gray meta line of tags split by thin dividers, closed by a hairline rule; a rule separates the lead from the row. No "Read the case study" link; the title underlines on hover. 600–839px goes two across. Under 600px the row goes two across with image and title only (text-only stories span the row and keep their description). CSS block after `.app-grid` in `site.css`. Current versions: `site.css?v=20261021a`, `site.js?v=20261019a`. Earlier tries: navy cards with full-bleed media (dev `3b4bb45`), no-fill single column (dev `74766ac`).
 
+- **Creative Technologist update (live 2026-12-23).** Ray is focusing his job search on Creative Technologist roles; the to-dos come from a draft brief he hasn't signed off on.
+  - Hero: "Creative / Design / Brand" rotates above "Technologist" (still glitches into "Reliable Human" after 10 seconds); the note opens with "A designer who builds." About lede, first paragraph and the meta descriptions match.
+  - "Built by me" (`.app-grid.built-grid`, inside `#work`, above Selected Work) holds three looping demos in fixed order: Iconic (`iconic-badges.mp4`), Art Studio, AppFill. They are not in the Selected Work grid.
+  - Art Studio links to the public app (`raysantos.github.io/copic-inventory/`, repo `raysantos/copic-inventory`) in a new tab; no case study page yet. `art-studio-card.mp4` is the real app recorded with headless Chromium. **Don't show the job tracker on the site** (Ray, 2026-12-23).
+  - Selected Work still shuffles on every load, but inside tiers set by `data-tier` on each card: 1 build, 2 product, 3 brand. The lead slot always goes to a tier 1 card. New image cards need a `data-tier`.
+  - Case study meta now names the tools everywhere: "Built with" for things Ray built, "Designed in" for client design work. Versions: `site.css` / `site.js` `?v=20261222a`.
+  - Where the older notes above say Product / Visual / Icon Designer, the old About lede, or Iconic as the flagship, this entry wins.
+
 **On dev only, waiting for Ray's approval.**
 - Home page on dev: Industrial IoT App card (chips IoT, Dashboards, Icon design). On dev the cards are ordered differently from `main`; `main` is the reference for the Work grid.
 - `asthma-assistant.html`: model UX case study for the Google DeepMind Senior Model UX Designer application. Unlisted and `noindex`. Don't add a home card or merge to `main` until its "To do" sections are filled in.
@@ -75,6 +83,7 @@ This file is the single source of truth for the site. Keep **Current state** and
 
 ## Open items
 
+- Ray to confirm "15+ years", and confirm who built CheQRboard and ProAxion so those pages can say what he designed versus what developers built.
 - Ray to review Industrial IoT on dev, then merge it to `main`.
 - Trim `document-system.html` to the case study length rules below.
 - Fill in the "To do" sections of `asthma-assistant.html`: instructions v1→v3, eval results, control screens, live playground.
